@@ -1,13 +1,37 @@
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ServicesService } from './services.service';
 import { CreateServiceEntityDto } from './dto/create-services.dto';
 import { UpdateServiceEntityDto } from './dto/update-services.dto';
+import { StorageService } from '../../storage/storage.service';
+import { imageUploadMulterOptions } from '../../storage/multer.config';
 
 @ApiTags('Admin - Services')
 @Controller('api/v1/admin/services')
 export class ServicesController {
-  constructor(private readonly service: ServicesService) {}
+  constructor(
+    private readonly service: ServicesService,
+    private readonly storageService: StorageService,
+  ) {}
+
+  @ApiOperation({ summary: 'upload-service-image', operationId: 'upload-service-image' })
+  @ApiConsumes('multipart/form-data')
+  @Post('upload')
+  @UseInterceptors(FileInterceptor('file', imageUploadMulterOptions()))
+  uploadFile(@UploadedFile() file: Express.Multer.File) {
+    return this.storageService.uploadImageResponse(file, 'services');
+  }
 
   @ApiOperation({ summary: 'create-services', operationId: 'create-services' })
   @Post()

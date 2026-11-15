@@ -1,13 +1,38 @@
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Controller, Get, Post, Body, Patch, Param, Delete, BadRequestException } from '@nestjs/common';
+import { ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  BadRequestException,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { CategoriesService } from './categories.service';
 import { CreateCategoryDto } from './dto/create-categories.dto';
 import { UpdateCategoryDto } from './dto/update-categories.dto';
+import { StorageService } from '../../storage/storage.service';
+import { imageUploadMulterOptions } from '../../storage/multer.config';
 
 @ApiTags('Admin - Categories')
 @Controller('api/v1/admin/categories')
 export class CategoriesController {
-  constructor(private readonly service: CategoriesService) {}
+  constructor(
+    private readonly service: CategoriesService,
+    private readonly storageService: StorageService,
+  ) {}
+
+  @ApiOperation({ summary: 'upload-category-image', operationId: 'upload-category-image' })
+  @ApiConsumes('multipart/form-data')
+  @Post('upload')
+  @UseInterceptors(FileInterceptor('file', imageUploadMulterOptions()))
+  uploadFile(@UploadedFile() file: Express.Multer.File) {
+    return this.storageService.uploadImageResponse(file, 'categories');
+  }
 
   @ApiOperation({ summary: 'create-categories', operationId: 'create-categories' })
   @Post()

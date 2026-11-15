@@ -46,6 +46,7 @@ async function bootstrap() {
     .addTag('Admin - Services', 'Services management')
     .addTag('Admin - Profile', 'Admin account settings')
     .addTag('Admin - Settings', 'Platform general and mail settings')
+    .addTag('Admin - Media', 'Centralized Cloudinary media uploads')
     .addTag('Admin - Notifications', 'System activity and notification logs')
     .addTag('Admin - Dashboard', 'Platform overview metrics')
     .addTag('Site - Blogs', 'Public blog listings and articles')

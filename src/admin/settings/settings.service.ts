@@ -7,7 +7,7 @@ export class SettingsService {
     tagline: 'Next-Gen Digital & Cloud Solutions',
     contact_email: 'support@apearix.com',
     contact_phone: '+91 9876543210',
-    logo_url: '/storage/logo.png',
+    logo_url: '/logo.png',
     social_links: {
       twitter: 'https://x.com/apearix',
       linkedin: 'https://linkedin.com/company/apearix',

@@ -1,8 +1,31 @@
-import { Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { v2 as cloudinary, UploadApiResponse } from 'cloudinary';
-import { extname, join } from 'path';
-import * as fs from 'fs';
+
+export interface UploadedMediaResult {
+  url: string;
+  filename: string;
+}
+
+export interface UploadedImageResponse extends UploadedMediaResult {
+  success: true;
+}
+
+/**
+ * Normalizes a relative media folder into a clean Cloudinary folder path under `apearix/`.
+ */
+function normalizeCloudinaryFolder(folder: string): string {
+  const cleaned = folder.trim().replace(/^\/+|\/+$/g, '');
+  if (!cleaned || cleaned === 'apearix') {
+    return 'apearix';
+  }
+  return cleaned.startsWith('apearix/') ? cleaned : `apearix/${cleaned}`;
+}
 
 @Injectable()
 export class StorageService {
@@ -29,55 +52,84 @@ export class StorageService {
       this.isCloudinaryReady = true;
       this.logger.log('Cloudinary initialized via CLOUDINARY_URL');
     } else {
-      this.logger.warn('Cloudinary credentials not provided or incomplete. Using local disk fallback.');
+      this.logger.error(
+        'Cloudinary credentials are not provided or incomplete. All media uploads require Cloudinary.',
+      );
     }
   }
 
-  async uploadFile(file: Express.Multer.File, folder = 'apearix'): Promise<{ url: string; filename: string }> {
-    if (this.isCloudinaryReady && file.buffer) {
-      try {
-        const uploadResult = await new Promise<UploadApiResponse>((resolve, reject) => {
+  /**
+   * Streams an in-memory Multer file buffer directly to Cloudinary and returns its secure HTTPS URL.
+   */
+  async uploadFile(
+    file: Express.Multer.File,
+    folder = 'apearix',
+  ): Promise<UploadedMediaResult> {
+    if (!this.isCloudinaryReady) {
+      throw new InternalServerErrorException(
+        'Cloudinary storage is not configured on the server.',
+      );
+    }
+    if (!file?.buffer?.length) {
+      throw new BadRequestException(
+        'Uploaded file buffer is missing or empty.',
+      );
+    }
+
+    const targetFolder = normalizeCloudinaryFolder(folder);
+
+    try {
+      const uploadResult = await new Promise<UploadApiResponse>(
+        (resolve, reject) => {
           const uploadStream = cloudinary.uploader.upload_stream(
             {
-              folder: `apearix/${folder}`,
+              folder: targetFolder,
               resource_type: 'auto',
             },
             (error, result) => {
-              if (error) return reject(error);
-              if (!result) return reject(new Error('Cloudinary returned empty result'));
+              if (error) {
+                return reject(
+                  new Error(error.message || 'Cloudinary upload error'),
+                );
+              }
+              if (!result) {
+                return reject(new Error('Cloudinary returned empty result'));
+              }
               resolve(result);
             },
           );
           uploadStream.end(file.buffer);
-        });
+        },
+      );
 
-        return {
-          url: uploadResult.secure_url,
-          filename: uploadResult.public_id,
-        };
-      } catch (err: any) {
-        this.logger.error(`Cloudinary upload failed: ${err.message}. Falling back to disk storage...`);
-      }
+      return {
+        url: uploadResult.secure_url,
+        filename: uploadResult.public_id,
+      };
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      this.logger.error(`Cloudinary upload failed: ${message}`);
+      throw new InternalServerErrorException(
+        `Failed to upload media to Cloudinary: ${message}`,
+      );
     }
+  }
 
-    // Fallback: Local disk storage
-    const storagePath = join(process.cwd(), 'src', 'storage');
-    if (!fs.existsSync(storagePath)) {
-      fs.mkdirSync(storagePath, { recursive: true });
+  /**
+   * Validates an uploaded image file and uploads it to the given Cloudinary folder.
+   */
+  async uploadImageResponse(
+    file: Express.Multer.File | undefined,
+    folder: string,
+  ): Promise<UploadedImageResponse> {
+    if (!file) {
+      throw new BadRequestException('No file uploaded');
     }
-
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    const ext = extname(file.originalname || '') || '.png';
-    const filename = `${folder}-${uniqueSuffix}${ext}`;
-    const filePath = join(storagePath, filename);
-
-    if (file.buffer) {
-      fs.writeFileSync(filePath, file.buffer);
-    }
-
+    const result = await this.uploadFile(file, folder);
     return {
-      url: `/apearix/storage/${filename}`,
-      filename,
+      success: true,
+      url: result.url,
+      filename: result.filename,
     };
   }
 }

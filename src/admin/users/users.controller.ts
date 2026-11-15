@@ -12,9 +12,9 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiConsumes } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { memoryStorage } from 'multer';
 import { UsersService } from './users.service';
 import { StorageService } from '../../storage/storage.service';
+import { imageUploadMulterOptions } from '../../storage/multer.config';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 
@@ -29,28 +29,9 @@ export class UsersController {
   @ApiOperation({ summary: 'upload-user-avatar', operationId: 'upload-user-avatar' })
   @ApiConsumes('multipart/form-data')
   @Post('upload')
-  @UseInterceptors(
-    FileInterceptor('file', {
-      storage: memoryStorage(),
-      fileFilter: (req: any, file: any, callback: (error: Error | null, acceptFile: boolean) => void) => {
-        if (!file.mimetype.match(/\/(jpg|jpeg|png|gif|webp|svg\+xml)$/)) {
-          return callback(new BadRequestException('Only image files are allowed!'), false);
-        }
-        callback(null, true);
-      },
-      limits: { fileSize: 5 * 1024 * 1024 },
-    }),
-  )
-  async uploadFile(@UploadedFile() file: Express.Multer.File) {
-    if (!file) {
-      throw new BadRequestException('No file uploaded');
-    }
-    const result = await this.storageService.uploadFile(file, 'avatars');
-    return {
-      success: true,
-      url: result.url,
-      filename: result.filename,
-    };
+  @UseInterceptors(FileInterceptor('file', imageUploadMulterOptions()))
+  uploadFile(@UploadedFile() file: Express.Multer.File) {
+    return this.storageService.uploadImageResponse(file, 'avatars');
   }
 
   @ApiOperation({ summary: 'create-user', operationId: 'create-user' })

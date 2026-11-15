@@ -12,48 +12,26 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { diskStorage } from 'multer';
-import { extname, join } from 'path';
 import { BlogsService } from './blogs.service';
 import { CreateBlogDto } from './dto/create-blogs.dto';
 import { UpdateBlogDto } from './dto/update-blogs.dto';
+import { StorageService } from '../../storage/storage.service';
+import { imageUploadMulterOptions } from '../../storage/multer.config';
 
 @ApiTags('Admin - Blogs')
 @Controller('api/v1/admin/blogs')
 export class BlogsController {
-  constructor(private readonly service: BlogsService) {}
+  constructor(
+    private readonly service: BlogsService,
+    private readonly storageService: StorageService,
+  ) {}
 
   @ApiOperation({ summary: 'upload-blog-image', operationId: 'upload-blog-image' })
   @ApiConsumes('multipart/form-data')
   @Post('upload')
-  @UseInterceptors(
-    FileInterceptor('file', {
-      storage: diskStorage({
-        destination: join(process.cwd(), 'src', 'storage'),
-        filename: (req: any, file: any, callback: (error: Error | null, filename: string) => void) => {
-          const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-          const ext = extname(file.originalname);
-          callback(null, `blog-${uniqueSuffix}${ext}`);
-        },
-      }),
-      fileFilter: (req: any, file: any, callback: (error: Error | null, acceptFile: boolean) => void) => {
-        if (!file.mimetype.match(/\/(jpg|jpeg|png|gif|webp|svg\+xml)$/)) {
-          return callback(new BadRequestException('Only image files are allowed!'), false);
-        }
-        callback(null, true);
-      },
-      limits: { fileSize: 5 * 1024 * 1024 },
-    }),
-  )
+  @UseInterceptors(FileInterceptor('file', imageUploadMulterOptions()))
   uploadFile(@UploadedFile() file: Express.Multer.File) {
-    if (!file) {
-      throw new BadRequestException('No file uploaded');
-    }
-    return {
-      success: true,
-      url: `/api/proxy/storage/${file.filename}`,
-      filename: file.filename,
-    };
+    return this.storageService.uploadImageResponse(file, 'blogs');
   }
 
   @ApiOperation({ summary: 'create-blogs', operationId: 'create-blogs' })

@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiConsumes } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
 import { SiteCareersService } from './site-careers.service';
 import { ApplyJobDto } from './dto/apply-job.dto';
 import { StorageService } from '../../storage/storage.service';
@@ -50,6 +51,7 @@ export class SiteCareersController {
   @Post(':id/apply')
   @UseInterceptors(
     FileInterceptor('resume', {
+      storage: memoryStorage(),
       limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
       fileFilter: (req: any, file: any, callback: (error: Error | null, acceptFile: boolean) => void) => {
         const allowedMime = [

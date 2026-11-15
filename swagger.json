@@ -23,6 +23,36 @@
         ]
       }
     },
+    "/api/v1/admin/media/upload": {
+      "post": {
+        "operationId": "upload-admin-media",
+        "parameters": [
+          {
+            "name": "folder",
+            "required": false,
+            "in": "query",
+            "description": "Target Cloudinary folder under apearix/",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "upload-admin-media",
+        "tags": [
+          "Admin - Media"
+        ]
+      }
+    },
     "/api/v1/admin/auth/login": {
       "post": {
         "operationId": "login-admin",
@@ -488,7 +518,14 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "summary": "upload-user-avatar",
@@ -503,7 +540,14 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "summary": "upload-user-avatar",
@@ -518,7 +562,14 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "summary": "upload-user-avatar",
@@ -1379,7 +1430,14 @@
         "parameters": [],
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "summary": "upload-blog-image",
@@ -1577,6 +1635,28 @@
         "summary": "delete-blogs",
         "tags": [
           "Admin - Blogs"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/upload": {
+      "post": {
+        "operationId": "upload-category-image",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "upload-category-image",
+        "tags": [
+          "Admin - Categories"
         ]
       }
     },
@@ -2348,6 +2428,28 @@
         ]
       }
     },
+    "/api/v1/admin/products/upload": {
+      "post": {
+        "operationId": "upload-product-image",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "upload-product-image",
+        "tags": [
+          "Admin - Products"
+        ]
+      }
+    },
     "/api/v1/admin/products": {
       "post": {
         "operationId": "create-products",
@@ -2492,6 +2594,28 @@
         "summary": "delete-products",
         "tags": [
           "Admin - Products"
+        ]
+      }
+    },
+    "/api/v1/admin/services/upload": {
+      "post": {
+        "operationId": "upload-service-image",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "upload-service-image",
+        "tags": [
+          "Admin - Services"
         ]
       }
     },
@@ -4018,6 +4142,10 @@
     {
       "name": "Admin - Settings",
       "description": "Platform general and mail settings"
+    },
+    {
+      "name": "Admin - Media",
+      "description": "Centralized Cloudinary media uploads"
     },
     {
       "name": "Admin - Notifications",
