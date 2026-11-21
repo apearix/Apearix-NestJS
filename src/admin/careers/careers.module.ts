@@ -8,7 +8,7 @@ import { ApplicationsService } from './applications.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Job, JobApplication])],
-  controllers: [CareersController, ApplicationsController],
+  controllers: [ApplicationsController, CareersController],
   providers: [CareersService, ApplicationsService],
   exports: [CareersService, ApplicationsService],
 })

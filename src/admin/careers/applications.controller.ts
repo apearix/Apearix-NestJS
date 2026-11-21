@@ -29,8 +29,8 @@ export class ApplicationsController {
 
   @ApiOperation({ summary: 'get-applications-stats', operationId: 'get-applications-stats' })
   @Get('stats')
-  getStats() {
-    return this.service.getStats();
+  getStats(@Query('jobId') jobId?: string) {
+    return this.service.getStats(jobId);
   }
 
   @ApiOperation({ summary: 'get-application-by-id', operationId: 'get-application-by-id' })

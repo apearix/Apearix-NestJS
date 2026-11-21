@@ -96,6 +96,11 @@ export class CareersService {
   }
 
   async findOne(id: string): Promise<any> {
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    if (!isUuid) {
+      throw new NotFoundException(`Job posting #${id} not found`);
+    }
+
     const job = await this.jobRepo.findOne({
       where: { id },
       relations: { applications: true },

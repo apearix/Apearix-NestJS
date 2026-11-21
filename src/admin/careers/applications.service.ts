@@ -68,13 +68,17 @@ export class ApplicationsService {
     return { success: true, message: 'Application deleted successfully' };
   }
 
-  async getStats() {
-    const counts = await this.appRepo
+  async getStats(jobId?: string) {
+    const qb = this.appRepo
       .createQueryBuilder('app')
       .select('app.status', 'status')
-      .addSelect('COUNT(app.id)', 'count')
-      .groupBy('app.status')
-      .getRawMany();
+      .addSelect('COUNT(app.id)', 'count');
+
+    if (jobId && jobId !== 'all') {
+      qb.andWhere('app.job_id = :jobId', { jobId });
+    }
+
+    const counts = await qb.groupBy('app.status').getRawMany();
 
     const stats: Record<string, number> = {
       total: 0,
