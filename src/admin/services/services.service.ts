@@ -245,7 +245,7 @@ export class ServicesService {
 
   async remove(id: string) {
     const item = await this.findOne(id);
-    await this.repo.softRemove(item);
+    await this.repo.remove(item);
     return { success: true, message: 'Deleted successfully' };
   }
 
@@ -269,7 +269,7 @@ export class ServicesService {
     }
     const items = await this.repo.findBy({ id: In(ids) });
     if (items.length > 0) {
-      await this.repo.softRemove(items);
+      await this.repo.remove(items);
     }
     return { success: true, count: items.length };
   }
