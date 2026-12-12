@@ -2,10 +2,10 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DashboardController } from './dashboard.controller';
 import { DashboardService } from './dashboard.service';
-import { Blog, Category, Product, ServiceEntity, Faq } from '../../entities';
+import { Blog, Category, Project, ServiceEntity, Faq, Lead } from '../../entities';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Blog, Category, Product, ServiceEntity, Faq])],
+  imports: [TypeOrmModule.forFeature([Blog, Category, Project, ServiceEntity, Faq, Lead])],
   controllers: [DashboardController],
   providers: [DashboardService],
 })

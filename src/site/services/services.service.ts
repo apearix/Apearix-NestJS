@@ -16,7 +16,8 @@ export class SiteServicesService {
       .createQueryBuilder('service')
       .leftJoinAndSelect('service.category', 'category')
       .where('service.is_active = :isActive', { isActive: true })
-      .orderBy('service.created_at', 'DESC');
+      .orderBy('service.order', 'ASC')
+      .addOrderBy('service.created_at', 'DESC');
 
     if (query.search && query.search.trim()) {
       const s = `%${query.search.trim()}%`;

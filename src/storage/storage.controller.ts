@@ -15,6 +15,7 @@ const ALLOWED_MEDIA_FOLDERS = new Set([
   'media',
   'editor',
   'blogs',
+  'projects',
   'products',
   'services',
   'categories',

@@ -4,10 +4,11 @@ import { SitePagesModule } from './pages/pages.module';
 import { SiteFaqsModule } from './faqs/faqs.module';
 import { SiteCategoriesModule } from './categories/categories.module';
 import { SiteCategoryTypesModule } from './category-types/category-types.module';
-import { SiteProductsModule } from './products/products.module';
+import { SiteProjectsModule } from './projects/projects.module';
 import { SiteServicesModule } from './services/services.module';
 import { SiteSettingsModule } from './settings/settings.module';
 import { SiteCareersModule } from './careers/site-careers.module';
+import { SiteLeadsModule } from './leads/leads.module';
 
 export const SITE_MODULES = [
   SiteBlogsModule,
@@ -15,10 +16,11 @@ export const SITE_MODULES = [
   SiteFaqsModule,
   SiteCategoriesModule,
   SiteCategoryTypesModule,
-  SiteProductsModule,
+  SiteProjectsModule,
   SiteServicesModule,
   SiteSettingsModule,
   SiteCareersModule,
+  SiteLeadsModule,
 ];
 
 @Module({

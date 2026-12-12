@@ -9,11 +9,12 @@ import { CategoriesModule } from './categories/categories.module';
 import { CategoryTypesModule } from './category-types/category-types.module';
 import { FaqsModule } from './faqs/faqs.module';
 import { LegalPagesModule } from './pages/pages.module';
-import { ProductsModule } from './products/products.module';
+import { ProjectsModule } from './projects/projects.module';
 import { ServicesModule } from './services/services.module';
 import { SettingsModule } from './settings/settings.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { CareersModule } from './careers/careers.module';
+import { LeadsModule } from './leads/leads.module';
 
 @Module({
   imports: [
@@ -27,11 +28,12 @@ import { CareersModule } from './careers/careers.module';
     CategoryTypesModule,
     FaqsModule,
     LegalPagesModule,
-    ProductsModule,
+    ProjectsModule,
     ServicesModule,
     SettingsModule,
     NotificationsModule,
     CareersModule,
+    LeadsModule,
   ],
   exports: [SettingsModule, NotificationsModule, CareersModule],
 })

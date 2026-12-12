@@ -10,7 +10,7 @@ import { BaseEntity } from './base.entity';
 import { CategoryType } from './category-types.entity';
 import { Faq } from './faqs.entity';
 import { Blog } from './blogs.entity';
-import { Product } from './products.entity';
+import { Project } from './projects.entity';
 import { ServiceEntity } from './services.entity';
 
 @Entity('categories')
@@ -63,8 +63,8 @@ export class Category extends BaseEntity {
   @OneToMany(() => Blog, (blog) => blog.category)
   blogs: Blog[];
 
-  @OneToMany(() => Product, (product) => product.category)
-  products: Product[];
+  @OneToMany(() => Project, (project) => project.category)
+  projects: Project[];
 
   @OneToMany(() => ServiceEntity, (service) => service.category)
   services: ServiceEntity[];

@@ -2428,9 +2428,9 @@
         ]
       }
     },
-    "/api/v1/admin/products/upload": {
+    "/api/v1/admin/projects/upload": {
       "post": {
-        "operationId": "upload-product-image",
+        "operationId": "upload-project-image",
         "parameters": [],
         "responses": {
           "201": {
@@ -2444,22 +2444,22 @@
             }
           }
         },
-        "summary": "upload-product-image",
+        "summary": "upload-project-image",
         "tags": [
-          "Admin - Products"
+          "Admin - Projects"
         ]
       }
     },
-    "/api/v1/admin/products": {
+    "/api/v1/admin/projects": {
       "post": {
-        "operationId": "create-products",
+        "operationId": "create-projects",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateProductDto"
+                "$ref": "#/components/schemas/CreateProjectDto"
               }
             }
           }
@@ -2470,20 +2470,53 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Product"
+                  "$ref": "#/components/schemas/Project"
                 }
               }
             }
           }
         },
-        "summary": "create-products",
+        "summary": "create-projects",
         "tags": [
-          "Admin - Products"
+          "Admin - Projects"
         ]
       },
       "get": {
-        "operationId": "get-all-products",
-        "parameters": [],
+        "operationId": "get-all-projects",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_active",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -2492,22 +2525,67 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Product"
+                    "$ref": "#/components/schemas/Project"
                   }
                 }
               }
             }
           }
         },
-        "summary": "get-all-products",
+        "summary": "get-all-projects",
         "tags": [
-          "Admin - Products"
+          "Admin - Projects"
         ]
       }
     },
-    "/api/v1/admin/products/{id}": {
+    "/api/v1/admin/projects/bulk-status": {
+      "post": {
+        "operationId": "bulk-status-projects",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-status-projects",
+        "tags": [
+          "Admin - Projects"
+        ]
+      }
+    },
+    "/api/v1/admin/projects/bulk-delete": {
+      "post": {
+        "operationId": "bulk-delete-projects",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-delete-projects",
+        "tags": [
+          "Admin - Projects"
+        ]
+      }
+    },
+    "/api/v1/admin/projects/bulk-import": {
+      "post": {
+        "operationId": "bulk-import-projects",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-import-projects",
+        "tags": [
+          "Admin - Projects"
+        ]
+      }
+    },
+    "/api/v1/admin/projects/{id}": {
       "get": {
-        "operationId": "get-products-by-id",
+        "operationId": "get-projects-by-id",
         "parameters": [
           {
             "name": "id",
@@ -2524,19 +2602,19 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Product"
+                  "$ref": "#/components/schemas/Project"
                 }
               }
             }
           }
         },
-        "summary": "get-products-by-id",
+        "summary": "get-projects-by-id",
         "tags": [
-          "Admin - Products"
+          "Admin - Projects"
         ]
       },
       "patch": {
-        "operationId": "update-products",
+        "operationId": "update-projects",
         "parameters": [
           {
             "name": "id",
@@ -2552,7 +2630,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateProductDto"
+                "$ref": "#/components/schemas/UpdateProjectDto"
               }
             }
           }
@@ -2563,19 +2641,19 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Product"
+                  "$ref": "#/components/schemas/Project"
                 }
               }
             }
           }
         },
-        "summary": "update-products",
+        "summary": "update-projects",
         "tags": [
-          "Admin - Products"
+          "Admin - Projects"
         ]
       },
       "delete": {
-        "operationId": "delete-products",
+        "operationId": "delete-projects",
         "parameters": [
           {
             "name": "id",
@@ -2591,9 +2669,9 @@
             "description": ""
           }
         },
-        "summary": "delete-products",
+        "summary": "delete-projects",
         "tags": [
-          "Admin - Products"
+          "Admin - Projects"
         ]
       }
     },
@@ -2652,7 +2730,32 @@
       },
       "get": {
         "operationId": "get-all-services",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_active",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -2669,6 +2772,51 @@
           }
         },
         "summary": "get-all-services",
+        "tags": [
+          "Admin - Services"
+        ]
+      }
+    },
+    "/api/v1/admin/services/bulk-status": {
+      "post": {
+        "operationId": "bulk-status-services",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-status-services",
+        "tags": [
+          "Admin - Services"
+        ]
+      }
+    },
+    "/api/v1/admin/services/bulk-delete": {
+      "post": {
+        "operationId": "bulk-delete-services",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-delete-services",
+        "tags": [
+          "Admin - Services"
+        ]
+      }
+    },
+    "/api/v1/admin/services/bulk-import": {
+      "post": {
+        "operationId": "bulk-import-services",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-import-services",
         "tags": [
           "Admin - Services"
         ]
@@ -3018,6 +3166,222 @@
         ]
       }
     },
+    "/api/v1/admin/careers/applications": {
+      "get": {
+        "operationId": "get-all-applications",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jobId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JobApplication"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "get-all-applications",
+        "tags": [
+          "Admin - Job Applications"
+        ]
+      }
+    },
+    "/api/v1/admin/careers/applications/stats": {
+      "get": {
+        "operationId": "get-applications-stats",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "get-applications-stats",
+        "tags": [
+          "Admin - Job Applications"
+        ]
+      }
+    },
+    "/api/v1/admin/careers/applications/{id}": {
+      "get": {
+        "operationId": "get-application-by-id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobApplication"
+                }
+              }
+            }
+          }
+        },
+        "summary": "get-application-by-id",
+        "tags": [
+          "Admin - Job Applications"
+        ]
+      },
+      "delete": {
+        "operationId": "delete-application",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "delete-application",
+        "tags": [
+          "Admin - Job Applications"
+        ]
+      }
+    },
+    "/api/v1/admin/careers/applications/{id}/status": {
+      "patch": {
+        "operationId": "update-application-status",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateApplicationStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobApplication"
+                }
+              }
+            }
+          }
+        },
+        "summary": "update-application-status",
+        "tags": [
+          "Admin - Job Applications"
+        ]
+      }
+    },
+    "/api/v1/admin/careers/applications/{id}/notes": {
+      "patch": {
+        "operationId": "update-application-notes",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateApplicationNotesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobApplication"
+                }
+              }
+            }
+          }
+        },
+        "summary": "update-application-notes",
+        "tags": [
+          "Admin - Job Applications"
+        ]
+      }
+    },
     "/api/v1/admin/careers": {
       "post": {
         "operationId": "create-job",
@@ -3235,9 +3599,39 @@
         ]
       }
     },
-    "/api/v1/admin/careers/applications": {
+    "/api/v1/admin/leads": {
+      "post": {
+        "operationId": "create-lead",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "create-lead",
+        "tags": [
+          "Admin - Leads"
+        ]
+      },
       "get": {
-        "operationId": "get-all-applications",
+        "operationId": "get-all-leads",
         "parameters": [
           {
             "name": "search",
@@ -3256,7 +3650,23 @@
             }
           },
           {
-            "name": "jobId",
+            "name": "priority",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "service",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_starred",
             "required": false,
             "in": "query",
             "schema": {
@@ -3272,44 +3682,82 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/JobApplication"
+                    "type": "object"
                   }
                 }
               }
             }
           }
         },
-        "summary": "get-all-applications",
+        "summary": "get-all-leads",
         "tags": [
-          "Admin - Job Applications"
+          "Admin - Leads"
         ]
       }
     },
-    "/api/v1/admin/careers/applications/stats": {
+    "/api/v1/admin/leads/stats": {
       "get": {
-        "operationId": "get-applications-stats",
+        "operationId": "get-leads-stats",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
+            "description": ""
           }
         },
-        "summary": "get-applications-stats",
+        "summary": "get-leads-stats",
         "tags": [
-          "Admin - Job Applications"
+          "Admin - Leads"
         ]
       }
     },
-    "/api/v1/admin/careers/applications/{id}": {
+    "/api/v1/admin/leads/bulk-status": {
+      "post": {
+        "operationId": "bulk-status-leads",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-status-leads",
+        "tags": [
+          "Admin - Leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/bulk-delete": {
+      "post": {
+        "operationId": "bulk-delete-leads",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-delete-leads",
+        "tags": [
+          "Admin - Leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/bulk-import": {
+      "post": {
+        "operationId": "bulk-import-leads",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "bulk-import-leads",
+        "tags": [
+          "Admin - Leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/{id}": {
       "get": {
-        "operationId": "get-application-by-id",
+        "operationId": "get-lead-by-id",
         "parameters": [
           {
             "name": "id",
@@ -3326,19 +3774,58 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobApplication"
+                  "type": "object"
                 }
               }
             }
           }
         },
-        "summary": "get-application-by-id",
+        "summary": "get-lead-by-id",
         "tags": [
-          "Admin - Job Applications"
+          "Admin - Leads"
+        ]
+      },
+      "patch": {
+        "operationId": "update-lead",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "update-lead",
+        "tags": [
+          "Admin - Leads"
         ]
       },
       "delete": {
-        "operationId": "delete-application",
+        "operationId": "delete-lead",
         "parameters": [
           {
             "name": "id",
@@ -3354,91 +3841,9 @@
             "description": ""
           }
         },
-        "summary": "delete-application",
+        "summary": "delete-lead",
         "tags": [
-          "Admin - Job Applications"
-        ]
-      }
-    },
-    "/api/v1/admin/careers/applications/{id}/status": {
-      "patch": {
-        "operationId": "update-application-status",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateApplicationStatusDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/JobApplication"
-                }
-              }
-            }
-          }
-        },
-        "summary": "update-application-status",
-        "tags": [
-          "Admin - Job Applications"
-        ]
-      }
-    },
-    "/api/v1/admin/careers/applications/{id}/notes": {
-      "patch": {
-        "operationId": "update-application-notes",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateApplicationNotesDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/JobApplication"
-                }
-              }
-            }
-          }
-        },
-        "summary": "update-application-notes",
-        "tags": [
-          "Admin - Job Applications"
+          "Admin - Leads"
         ]
       }
     },
@@ -3802,16 +4207,16 @@
         ]
       }
     },
-    "/api/v1/products": {
+    "/api/v1/projects": {
       "get": {
-        "description": "Get all active products for public site",
-        "operationId": "site-get-all-products",
+        "description": "Get all active projects (Apearix products and client projects) for public site",
+        "operationId": "site-get-all-projects",
         "parameters": [
           {
             "name": "search",
             "required": false,
             "in": "query",
-            "description": "Search by product name or description",
+            "description": "Search by project name, tagline, or industry",
             "schema": {
               "type": "string"
             }
@@ -3821,6 +4226,15 @@
             "required": false,
             "in": "query",
             "description": "Category slug or ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_type",
+            "required": false,
+            "in": "query",
+            "description": "Filter by project_type (\"Apearix Product\" or \"Client Project\")",
             "schema": {
               "type": "string"
             }
@@ -3834,29 +4248,29 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Product"
+                    "$ref": "#/components/schemas/Project"
                   }
                 }
               }
             }
           }
         },
-        "summary": "site-get-all-products",
+        "summary": "site-get-all-projects",
         "tags": [
-          "Site - Products"
+          "Site - Projects"
         ]
       }
     },
-    "/api/v1/products/{idOrSlug}": {
+    "/api/v1/projects/{idOrSlug}": {
       "get": {
-        "description": "Get a single active product by ID or slug",
-        "operationId": "site-get-product-by-id-or-slug",
+        "description": "Get a single active project by ID or slug",
+        "operationId": "site-get-project-by-id-or-slug",
         "parameters": [
           {
             "name": "idOrSlug",
             "required": true,
             "in": "path",
-            "description": "Product ID or Slug",
+            "description": "Project ID or Slug",
             "schema": {
               "type": "string"
             }
@@ -3868,15 +4282,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Product"
+                  "$ref": "#/components/schemas/Project"
                 }
               }
             }
           }
         },
-        "summary": "site-get-product-by-id-or-slug",
+        "summary": "site-get-project-by-id-or-slug",
         "tags": [
-          "Site - Products"
+          "Site - Projects"
         ]
       }
     },
@@ -4086,6 +4500,48 @@
           "Site - Careers"
         ]
       }
+    },
+    "/api/v1/leads": {
+      "post": {
+        "description": "Submit a new contact / project inquiry lead from public site",
+        "operationId": "site-submit-lead",
+        "parameters": [
+          {
+            "name": "user-agent",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-submit-lead",
+        "tags": [
+          "Site - Leads"
+        ]
+      }
     }
   },
   "info": {
@@ -4128,8 +4584,12 @@
       "description": "Question & answer knowledgebase management"
     },
     {
-      "name": "Admin - Products",
-      "description": "Product catalog management"
+      "name": "Admin - Projects",
+      "description": "Projects and products portfolio management"
+    },
+    {
+      "name": "Admin - Leads",
+      "description": "Customer leads and inquiry CRM"
     },
     {
       "name": "Admin - Services",
@@ -4176,8 +4636,12 @@
       "description": "Public legal, terms, and custom pages"
     },
     {
-      "name": "Site - Products",
-      "description": "Public product catalog"
+      "name": "Site - Projects",
+      "description": "Public projects and products portfolio"
+    },
+    {
+      "name": "Site - Leads",
+      "description": "Public contact and project inquiry submissions"
     },
     {
       "name": "Site - Services",
@@ -4834,7 +5298,7 @@
           "deleted_at"
         ]
       },
-      "Product": {
+      "Project": {
         "type": "object",
         "properties": {
           "name": {
@@ -4843,17 +5307,69 @@
           "slug": {
             "type": "string"
           },
+          "is_manual_slug": {
+            "type": "boolean"
+          },
+          "project_type": {
+            "enum": [
+              "Apearix Product",
+              "Client Project"
+            ],
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
           "description": {
             "type": "string"
+          },
+          "industry": {
+            "type": "string"
+          },
+          "tech_stack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "impact_metric": {
+            "type": "string"
+          },
+          "deployment_status": {
+            "enum": [
+              "Live",
+              "In Production",
+              "Internal Product"
+            ],
+            "type": "string"
+          },
+          "live_url": {
+            "type": "string"
+          },
+          "client_name": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
           },
           "price": {
             "type": "number"
           },
+          "compare_at_price": {
+            "type": "number",
+            "nullable": true
+          },
           "sku": {
             "type": "string"
           },
+          "stock": {
+            "type": "number"
+          },
           "image_or_thumbnail": {
             "type": "string"
+          },
+          "order": {
+            "type": "number"
           },
           "is_active": {
             "type": "boolean"
@@ -4875,6 +5391,9 @@
             "type": "string"
           },
           "meta_description": {
+            "type": "string"
+          },
+          "canonical_url": {
             "type": "string"
           },
           "id": {
@@ -4897,15 +5416,29 @@
         "required": [
           "name",
           "slug",
+          "is_manual_slug",
+          "project_type",
+          "tagline",
           "description",
+          "industry",
+          "tech_stack",
+          "impact_metric",
+          "deployment_status",
+          "live_url",
+          "client_name",
+          "featured",
           "price",
+          "compare_at_price",
           "sku",
+          "stock",
           "image_or_thumbnail",
+          "order",
           "is_active",
           "category_id",
           "category",
           "meta_title",
           "meta_description",
+          "canonical_url",
           "id",
           "created_at",
           "updated_at",
@@ -4921,6 +5454,18 @@
           "slug": {
             "type": "string"
           },
+          "is_manual_slug": {
+            "type": "boolean"
+          },
+          "badge": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
           "description": {
             "type": "string"
           },
@@ -4929,6 +5474,48 @@
           },
           "featured_image": {
             "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          },
+          "metrics_stat": {
+            "type": "string"
+          },
+          "metrics_label": {
+            "type": "string"
+          },
+          "deliverables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sub_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "tech_stack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "process": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "faqs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
           },
           "is_active": {
             "type": "boolean"
@@ -4952,6 +5539,9 @@
           "meta_description": {
             "type": "string"
           },
+          "canonical_url": {
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },
@@ -4972,14 +5562,28 @@
         "required": [
           "title",
           "slug",
+          "is_manual_slug",
+          "badge",
+          "tagline",
+          "excerpt",
           "description",
           "icon",
           "featured_image",
+          "featured",
+          "order",
+          "metrics_stat",
+          "metrics_label",
+          "deliverables",
+          "sub_capabilities",
+          "tech_stack",
+          "process",
+          "faqs",
           "is_active",
           "category_id",
           "category",
           "meta_title",
           "meta_description",
+          "canonical_url",
           "id",
           "created_at",
           "updated_at",
@@ -5051,10 +5655,10 @@
               "$ref": "#/components/schemas/Blog"
             }
           },
-          "products": {
+          "projects": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Product"
+              "$ref": "#/components/schemas/Project"
             }
           },
           "services": {
@@ -5100,7 +5704,7 @@
           "children",
           "faqs",
           "blogs",
-          "products",
+          "projects",
           "services",
           "meta_title",
           "meta_description",
@@ -5384,7 +5988,21 @@
           }
         }
       },
-      "CreateProductDto": {
+      "ProjectSeoDto": {
+        "type": "object",
+        "properties": {
+          "meta_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateProjectDto": {
         "type": "object",
         "properties": {
           "name": {
@@ -5393,20 +6011,79 @@
           "slug": {
             "type": "string"
           },
+          "is_manual_slug": {
+            "type": "boolean"
+          },
+          "project_type": {
+            "type": "string",
+            "enum": [
+              "Apearix Product",
+              "Client Project"
+            ]
+          },
+          "tagline": {
+            "type": "string"
+          },
           "description": {
             "type": "string"
           },
+          "industry": {
+            "type": "string"
+          },
+          "tech_stack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "impact_metric": {
+            "type": "string"
+          },
+          "deployment_status": {
+            "type": "string",
+            "enum": [
+              "Live",
+              "In Production",
+              "Internal Product"
+            ]
+          },
+          "live_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "client_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "featured": {
+            "type": "boolean"
+          },
           "price": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0
+          },
+          "compare_at_price": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
           },
           "sku": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0
           },
           "image_or_thumbnail": {
             "type": "string"
           },
+          "order": {
+            "type": "number"
+          },
           "category_id": {
             "type": "string",
+            "nullable": true,
             "format": "uuid"
           },
           "is_active": {
@@ -5420,15 +6097,84 @@
           },
           "meta_description": {
             "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "seo": {
+            "$ref": "#/components/schemas/ProjectSeoDto"
           }
         },
         "required": [
           "name"
         ]
       },
-      "UpdateProductDto": {
+      "UpdateProjectDto": {
         "type": "object",
         "properties": {}
+      },
+      "ServiceSubCapabilityDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description"
+        ]
+      },
+      "ServiceProcessStepDto": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "title",
+          "description"
+        ]
+      },
+      "ServiceFaqDto": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ]
+      },
+      "ServiceSeoDto": {
+        "type": "object",
+        "properties": {
+          "meta_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          }
+        }
       },
       "CreateServiceEntityDto": {
         "type": "object",
@@ -5437,6 +6183,18 @@
             "type": "string"
           },
           "slug": {
+            "type": "string"
+          },
+          "is_manual_slug": {
+            "type": "boolean"
+          },
+          "badge": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "excerpt": {
             "type": "string"
           },
           "description": {
@@ -5448,8 +6206,51 @@
           "featured_image": {
             "type": "string"
           },
+          "featured": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          },
+          "metrics_stat": {
+            "type": "string"
+          },
+          "metrics_label": {
+            "type": "string"
+          },
+          "deliverables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sub_capabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceSubCapabilityDto"
+            }
+          },
+          "tech_stack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "process": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceProcessStepDto"
+            }
+          },
+          "faqs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceFaqDto"
+            }
+          },
           "category_id": {
             "type": "string",
+            "nullable": true,
             "format": "uuid"
           },
           "is_active": {
@@ -5463,114 +6264,128 @@
           },
           "meta_description": {
             "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "seo": {
+            "$ref": "#/components/schemas/ServiceSeoDto"
           }
         },
         "required": [
-          "title",
-          "icon"
+          "title"
         ]
       },
       "UpdateServiceEntityDto": {
         "type": "object",
         "properties": {}
       },
-      "CreateJobDto": {
+      "JobApplication": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "maxLength": 250
-          },
-          "slug": {
-            "type": "string",
-            "maxLength": 260
-          },
-          "department": {
-            "type": "string",
-            "maxLength": 100
-          },
-          "job_type": {
-            "type": "string",
-            "enum": [
-              "Full-Time",
-              "Part-Time",
-              "Contract",
-              "Internship"
-            ]
-          },
-          "workplace_type": {
-            "type": "string",
-            "enum": [
-              "Remote",
-              "Hybrid",
-              "On-Site"
-            ]
-          },
-          "location": {
-            "type": "string",
-            "maxLength": 150
-          },
-          "experience_level": {
-            "type": "string",
-            "maxLength": 100
-          },
-          "salary_min": {
-            "type": "number"
-          },
-          "salary_max": {
-            "type": "number"
-          },
-          "salary_currency": {
-            "type": "string",
-            "maxLength": 10
-          },
-          "is_salary_disclosed": {
-            "type": "boolean"
-          },
-          "overview": {
+          "job_id": {
             "type": "string"
           },
-          "responsibilities": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "job": {
+            "$ref": "#/components/schemas/Job"
           },
-          "requirements": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "first_name": {
+            "type": "string"
           },
-          "benefits": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "last_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "resume_url": {
+            "type": "string"
+          },
+          "resume_filename": {
+            "type": "string"
+          },
+          "portfolio_url": {
+            "type": "string"
+          },
+          "linkedin_url": {
+            "type": "string"
+          },
+          "github_url": {
+            "type": "string"
+          },
+          "cover_letter": {
+            "type": "string"
+          },
+          "current_ctc": {
+            "type": "string"
+          },
+          "expected_ctc": {
+            "type": "string"
+          },
+          "notice_period": {
+            "type": "string"
           },
           "status": {
-            "type": "string",
             "enum": [
-              "draft",
-              "published",
-              "closed",
-              "archived"
-            ]
+              "applied",
+              "reviewing",
+              "shortlisted",
+              "interviewing",
+              "offered",
+              "hired",
+              "rejected"
+            ],
+            "type": "string"
           },
-          "is_featured": {
-            "type": "boolean"
-          },
-          "order": {
+          "rating": {
             "type": "number"
           },
-          "deadline": {
+          "admin_notes": {
             "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
           }
         },
         "required": [
-          "title",
-          "department",
-          "overview"
+          "job_id",
+          "job",
+          "first_name",
+          "last_name",
+          "email",
+          "phone",
+          "resume_url",
+          "resume_filename",
+          "portfolio_url",
+          "linkedin_url",
+          "github_url",
+          "cover_letter",
+          "current_ctc",
+          "expected_ctc",
+          "notice_period",
+          "status",
+          "rating",
+          "admin_notes",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
         ]
       },
       "Job": {
@@ -5717,55 +6532,11 @@
           "deleted_at"
         ]
       },
-      "JobApplication": {
+      "UpdateApplicationStatusDto": {
         "type": "object",
         "properties": {
-          "job_id": {
-            "type": "string"
-          },
-          "job": {
-            "$ref": "#/components/schemas/Job"
-          },
-          "first_name": {
-            "type": "string"
-          },
-          "last_name": {
-            "type": "string"
-          },
-          "email": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string"
-          },
-          "resume_url": {
-            "type": "string"
-          },
-          "resume_filename": {
-            "type": "string"
-          },
-          "portfolio_url": {
-            "type": "string"
-          },
-          "linkedin_url": {
-            "type": "string"
-          },
-          "github_url": {
-            "type": "string"
-          },
-          "cover_letter": {
-            "type": "string"
-          },
-          "current_ctc": {
-            "type": "string"
-          },
-          "expected_ctc": {
-            "type": "string"
-          },
-          "notice_period": {
-            "type": "string"
-          },
           "status": {
+            "type": "string",
             "enum": [
               "applied",
               "reviewing",
@@ -5774,55 +6545,123 @@
               "offered",
               "hired",
               "rejected"
-            ],
-            "type": "string"
-          },
-          "rating": {
-            "type": "number"
-          },
-          "admin_notes": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "deleted_at": {
-            "format": "date-time",
-            "type": "string",
-            "nullable": true
+            ]
           }
         },
         "required": [
-          "job_id",
-          "job",
-          "first_name",
-          "last_name",
-          "email",
-          "phone",
-          "resume_url",
-          "resume_filename",
-          "portfolio_url",
-          "linkedin_url",
-          "github_url",
-          "cover_letter",
-          "current_ctc",
-          "expected_ctc",
-          "notice_period",
-          "status",
-          "rating",
-          "admin_notes",
-          "id",
-          "created_at",
-          "updated_at",
-          "deleted_at"
+          "status"
+        ]
+      },
+      "UpdateApplicationNotesDto": {
+        "type": "object",
+        "properties": {
+          "admin_notes": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "CreateJobDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 260
+          },
+          "department": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "job_type": {
+            "type": "string",
+            "enum": [
+              "Full-Time",
+              "Part-Time",
+              "Contract",
+              "Internship"
+            ]
+          },
+          "workplace_type": {
+            "type": "string",
+            "enum": [
+              "Remote",
+              "Hybrid",
+              "On-Site"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 150
+          },
+          "experience_level": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "salary_min": {
+            "type": "number"
+          },
+          "salary_max": {
+            "type": "number"
+          },
+          "salary_currency": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "is_salary_disclosed": {
+            "type": "boolean"
+          },
+          "overview": {
+            "type": "string"
+          },
+          "responsibilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "benefits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published",
+              "closed",
+              "archived"
+            ]
+          },
+          "is_featured": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          },
+          "deadline": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "department",
+          "overview"
         ]
       },
       "UpdateJobDto": {
@@ -5919,38 +6758,100 @@
           }
         }
       },
-      "UpdateApplicationStatusDto": {
+      "CreateLeadDto": {
         "type": "object",
         "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 180,
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40
+          },
+          "company": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 160
+          },
+          "service": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "budget": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 120
+          },
+          "message": {
+            "type": "string"
+          },
           "status": {
             "type": "string",
             "enum": [
-              "applied",
-              "reviewing",
-              "shortlisted",
-              "interviewing",
-              "offered",
-              "hired",
-              "rejected"
+              "new",
+              "contacted",
+              "qualified",
+              "proposal_sent",
+              "won",
+              "lost",
+              "spam"
             ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "contact_form",
+              "manual",
+              "import",
+              "referral"
+            ]
+          },
+          "source_page": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255
+          },
+          "is_starred": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "follow_up_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "assigned_to_id": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
           }
         },
         "required": [
-          "status"
+          "full_name",
+          "email",
+          "message"
         ]
       },
-      "UpdateApplicationNotesDto": {
+      "UpdateLeadDto": {
         "type": "object",
-        "properties": {
-          "admin_notes": {
-            "type": "string"
-          },
-          "rating": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 5
-          }
-        }
+        "properties": {}
       },
       "ApplyJobDto": {
         "type": "object",
@@ -6004,6 +6905,55 @@
           "first_name",
           "last_name",
           "email"
+        ]
+      },
+      "SubmitLeadDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "full_name": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 180,
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "service": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "budget": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "source_page": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "website": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "message"
         ]
       }
     }

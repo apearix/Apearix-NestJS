@@ -361,16 +361,16 @@
         ]
       }
     },
-    "/api/v1/products": {
+    "/api/v1/projects": {
       "get": {
-        "description": "Get all active products for public site",
-        "operationId": "site-get-all-products",
+        "description": "Get all active projects (Apearix products and client projects) for public site",
+        "operationId": "site-get-all-projects",
         "parameters": [
           {
             "name": "search",
             "required": false,
             "in": "query",
-            "description": "Search by product name or description",
+            "description": "Search by project name, tagline, or industry",
             "schema": {
               "type": "string"
             }
@@ -380,6 +380,15 @@
             "required": false,
             "in": "query",
             "description": "Category slug or ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_type",
+            "required": false,
+            "in": "query",
+            "description": "Filter by project_type (\"Apearix Product\" or \"Client Project\")",
             "schema": {
               "type": "string"
             }
@@ -393,29 +402,29 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Product"
+                    "$ref": "#/components/schemas/Project"
                   }
                 }
               }
             }
           }
         },
-        "summary": "site-get-all-products",
+        "summary": "site-get-all-projects",
         "tags": [
-          "Site - Products"
+          "Site - Projects"
         ]
       }
     },
-    "/api/v1/products/{idOrSlug}": {
+    "/api/v1/projects/{idOrSlug}": {
       "get": {
-        "description": "Get a single active product by ID or slug",
-        "operationId": "site-get-product-by-id-or-slug",
+        "description": "Get a single active project by ID or slug",
+        "operationId": "site-get-project-by-id-or-slug",
         "parameters": [
           {
             "name": "idOrSlug",
             "required": true,
             "in": "path",
-            "description": "Product ID or Slug",
+            "description": "Project ID or Slug",
             "schema": {
               "type": "string"
             }
@@ -427,15 +436,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Product"
+                  "$ref": "#/components/schemas/Project"
                 }
               }
             }
           }
         },
-        "summary": "site-get-product-by-id-or-slug",
+        "summary": "site-get-project-by-id-or-slug",
         "tags": [
-          "Site - Products"
+          "Site - Projects"
         ]
       }
     },
@@ -645,6 +654,48 @@
           "Site - Careers"
         ]
       }
+    },
+    "/api/v1/leads": {
+      "post": {
+        "description": "Submit a new contact / project inquiry lead from public site",
+        "operationId": "site-submit-lead",
+        "parameters": [
+          {
+            "name": "user-agent",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-submit-lead",
+        "tags": [
+          "Site - Leads"
+        ]
+      }
     }
   },
   "info": {
@@ -675,8 +726,12 @@
       "description": "Public legal, terms, and custom pages"
     },
     {
-      "name": "Site - Products",
-      "description": "Public product catalog"
+      "name": "Site - Projects",
+      "description": "Public projects and products portfolio"
+    },
+    {
+      "name": "Site - Leads",
+      "description": "Public contact and project inquiry submissions"
     },
     {
       "name": "Site - Services",
@@ -1108,7 +1163,7 @@
           "deleted_at"
         ]
       },
-      "Product": {
+      "Project": {
         "type": "object",
         "properties": {
           "name": {
@@ -1117,17 +1172,69 @@
           "slug": {
             "type": "string"
           },
+          "is_manual_slug": {
+            "type": "boolean"
+          },
+          "project_type": {
+            "enum": [
+              "Apearix Product",
+              "Client Project"
+            ],
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
           "description": {
             "type": "string"
+          },
+          "industry": {
+            "type": "string"
+          },
+          "tech_stack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "impact_metric": {
+            "type": "string"
+          },
+          "deployment_status": {
+            "enum": [
+              "Live",
+              "In Production",
+              "Internal Product"
+            ],
+            "type": "string"
+          },
+          "live_url": {
+            "type": "string"
+          },
+          "client_name": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
           },
           "price": {
             "type": "number"
           },
+          "compare_at_price": {
+            "type": "number",
+            "nullable": true
+          },
           "sku": {
             "type": "string"
           },
+          "stock": {
+            "type": "number"
+          },
           "image_or_thumbnail": {
             "type": "string"
+          },
+          "order": {
+            "type": "number"
           },
           "is_active": {
             "type": "boolean"
@@ -1149,6 +1256,9 @@
             "type": "string"
           },
           "meta_description": {
+            "type": "string"
+          },
+          "canonical_url": {
             "type": "string"
           },
           "id": {
@@ -1171,15 +1281,29 @@
         "required": [
           "name",
           "slug",
+          "is_manual_slug",
+          "project_type",
+          "tagline",
           "description",
+          "industry",
+          "tech_stack",
+          "impact_metric",
+          "deployment_status",
+          "live_url",
+          "client_name",
+          "featured",
           "price",
+          "compare_at_price",
           "sku",
+          "stock",
           "image_or_thumbnail",
+          "order",
           "is_active",
           "category_id",
           "category",
           "meta_title",
           "meta_description",
+          "canonical_url",
           "id",
           "created_at",
           "updated_at",
@@ -1195,6 +1319,18 @@
           "slug": {
             "type": "string"
           },
+          "is_manual_slug": {
+            "type": "boolean"
+          },
+          "badge": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
           "description": {
             "type": "string"
           },
@@ -1203,6 +1339,48 @@
           },
           "featured_image": {
             "type": "string"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          },
+          "metrics_stat": {
+            "type": "string"
+          },
+          "metrics_label": {
+            "type": "string"
+          },
+          "deliverables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sub_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "tech_stack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "process": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "faqs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
           },
           "is_active": {
             "type": "boolean"
@@ -1226,6 +1404,9 @@
           "meta_description": {
             "type": "string"
           },
+          "canonical_url": {
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },
@@ -1246,14 +1427,28 @@
         "required": [
           "title",
           "slug",
+          "is_manual_slug",
+          "badge",
+          "tagline",
+          "excerpt",
           "description",
           "icon",
           "featured_image",
+          "featured",
+          "order",
+          "metrics_stat",
+          "metrics_label",
+          "deliverables",
+          "sub_capabilities",
+          "tech_stack",
+          "process",
+          "faqs",
           "is_active",
           "category_id",
           "category",
           "meta_title",
           "meta_description",
+          "canonical_url",
           "id",
           "created_at",
           "updated_at",
@@ -1325,10 +1520,10 @@
               "$ref": "#/components/schemas/Blog"
             }
           },
-          "products": {
+          "projects": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Product"
+              "$ref": "#/components/schemas/Project"
             }
           },
           "services": {
@@ -1374,7 +1569,7 @@
           "children",
           "faqs",
           "blogs",
-          "products",
+          "projects",
           "services",
           "meta_title",
           "meta_description",
@@ -1688,6 +1883,55 @@
           "first_name",
           "last_name",
           "email"
+        ]
+      },
+      "SubmitLeadDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "full_name": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 180,
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "service": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "budget": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "source_page": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "website": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "message"
         ]
       }
     }
