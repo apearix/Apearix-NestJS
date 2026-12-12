@@ -14,7 +14,7 @@ export class SiteProjectsController {
   })
   @ApiQuery({ name: 'search', required: false, description: 'Search by project name, tagline, or industry' })
   @ApiQuery({ name: 'category', required: false, description: 'Category slug or ID' })
-  @ApiQuery({ name: 'project_type', required: false, description: 'Filter by project_type ("Apearix Product" or "Client Project")' })
+  @ApiQuery({ name: 'project_type', required: false, description: 'Filter by project_type: 1 (Apearix Product) or 2 (Client Project)' })
   @Get()
   findAll(
     @Query('search') search?: string,

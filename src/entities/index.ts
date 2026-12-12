@@ -12,3 +12,4 @@ export * from './jobs.entity';
 export * from './job-applications.entity';
 export * from './notification.entity';
 export * from './leads.entity';
+export * from './settings.entity';

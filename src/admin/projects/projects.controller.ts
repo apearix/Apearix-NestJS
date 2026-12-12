@@ -49,7 +49,7 @@ export class ProjectsController {
     operationId: 'get-all-projects',
   })
   @ApiQuery({ name: 'search', required: false })
-  @ApiQuery({ name: 'project_type', required: false })
+  @ApiQuery({ name: 'project_type', required: false, description: '1 (Apearix Product) or 2 (Client Project)' })
   @ApiQuery({ name: 'category', required: false })
   @ApiQuery({ name: 'is_active', required: false })
   @Get()

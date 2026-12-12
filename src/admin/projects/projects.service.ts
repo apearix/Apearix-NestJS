@@ -146,9 +146,15 @@ export class ProjectsService {
       .addOrderBy('project.created_at', 'DESC');
 
     if (query?.project_type && query.project_type !== 'all') {
-      qb.andWhere('project.project_type = :projectType', {
-        projectType: query.project_type,
-      });
+      const parsedType = Number(query.project_type.trim());
+      if (
+        parsedType === ProjectType.APEARIX_PRODUCT ||
+        parsedType === ProjectType.CLIENT_PROJECT
+      ) {
+        qb.andWhere('project.project_type = :projectType', {
+          projectType: parsedType,
+        });
+      }
     }
 
     if (query?.is_active === 'true' || query?.is_active === 'false') {

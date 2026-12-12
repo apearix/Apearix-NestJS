@@ -3,6 +3,7 @@ import {
   IsArray,
   IsBoolean,
   IsEnum,
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsNumber,
@@ -40,6 +41,18 @@ const toOptionalNumber = ({ value }: { value: unknown }) => {
   return Number.isNaN(num) ? value : num;
 };
 
+const toProjectType = ({ value }: { value: unknown }) => {
+  if (value === '' || value === null || value === undefined) return undefined;
+  if (value === 1 || value === '1' || value === 'Apearix Product') {
+    return ProjectType.APEARIX_PRODUCT;
+  }
+  if (value === 2 || value === '2' || value === 'Client Project') {
+    return ProjectType.CLIENT_PROJECT;
+  }
+  const num = Number(value);
+  return Number.isNaN(num) ? value : num;
+};
+
 export class CreateProjectDto {
   @IsNotEmpty({ message: 'Project name is required' })
   @IsString()
@@ -54,8 +67,10 @@ export class CreateProjectDto {
   is_manual_slug?: boolean;
 
   @IsOptional()
-  @IsEnum(ProjectType, {
-    message: 'project_type must be "Apearix Product" or "Client Project"',
+  @Transform(toProjectType)
+  @IsIn([ProjectType.APEARIX_PRODUCT, ProjectType.CLIENT_PROJECT], {
+    message:
+      'project_type must be 1 (Apearix Product) or 2 (Client Project)',
   })
   project_type?: ProjectType;
 

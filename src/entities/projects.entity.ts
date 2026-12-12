@@ -3,8 +3,8 @@ import { BaseEntity } from './base.entity';
 import { Category } from './categories.entity';
 
 export enum ProjectType {
-  APEARIX_PRODUCT = 'Apearix Product',
-  CLIENT_PROJECT = 'Client Project',
+  APEARIX_PRODUCT = 1,
+  CLIENT_PROJECT = 2,
 }
 
 export enum ProjectDeploymentStatus {
@@ -26,8 +26,7 @@ export class Project extends BaseEntity {
   is_manual_slug: boolean;
 
   @Column({
-    type: 'enum',
-    enum: ProjectType,
+    type: 'smallint',
     name: 'project_type',
     default: ProjectType.APEARIX_PRODUCT,
   })

@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Project } from '../../entities';
+import { Project, ProjectType } from '../../entities';
 
 @Injectable()
 export class SiteProjectsService {
@@ -28,9 +28,15 @@ export class SiteProjectsService {
       .addOrderBy('project.created_at', 'DESC');
 
     if (query.project_type && query.project_type.trim()) {
-      qb.andWhere('project.project_type = :projectType', {
-        projectType: query.project_type.trim(),
-      });
+      const parsedType = Number(query.project_type.trim());
+      if (
+        parsedType === ProjectType.APEARIX_PRODUCT ||
+        parsedType === ProjectType.CLIENT_PROJECT
+      ) {
+        qb.andWhere('project.project_type = :projectType', {
+          projectType: parsedType,
+        });
+      }
     }
 
     if (query.search && query.search.trim()) {
